@@ -6,8 +6,7 @@ const bcrypt = require("bcrypt");
 const session = require("express-session");
 
 const app = express();
-const PORT = 3000;
-
+const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
 app.use(session({
@@ -23,6 +22,9 @@ app.use(session({
 }));
 
 const usersFile = path.join(__dirname, "users.json");
+if (!fs.existsSync(usersFile)) {
+    fs.writeFileSync(usersFile, "[]");
+}
 
 function getUsers() {
     const data = fs.readFileSync(usersFile, "utf8");
@@ -201,6 +203,20 @@ app.post("/api/logout", (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+async function seedUsers() {
+    const users = getUsers();
+
+    if (users.length === 0) {
+        users.push(
+            { email: "librarian@demo.com", password: await bcrypt.hash("Librarian123", 10), role: "Librarian" },
+            { email: "member@demo.com", password: await bcrypt.hash("Member1234", 10), role: "Member" }
+        );
+        saveUsers(users);
+    }
+}
+
+seedUsers().then(() => {
+    app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
 });

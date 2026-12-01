@@ -1,0 +1,12 @@
+[
+  {
+    "email": "abc@gmail.com",
+    "password": "$2b$10$RHmUgyjfcVGwtCai0on/Gu/ndQK5/W.8N11xeIxm9u1WcbLe6ayhu",
+    "role": "Member"
+  },
+  {
+    "email": "xyz@gmail.com",
+    "password": "$2b$10$beIIpAJ.gWgjTL8D5GdAf.b5Xt.xFX1k.Ly7ugjzZRIPhnV0ZHE1a",
+    "role": "Librarian"
+  }
+]
