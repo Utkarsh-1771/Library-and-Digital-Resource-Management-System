@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="home_style.css">
+</head>
+
+<body>
+    <header class="nav-bar">
+        <div class="nav-content">
+            <p class="nav-text">Library and Digital Resource Management System</p>
+            <div class="nav-links">
+                <a href="index.html">Login</a>
+                <a href="project.html">Booking</a>
+                <a href="contact.html">Contact Us</a>
+                <div class="profile">
+                    <div class="avatar" id="avatar">
+                        <img src="assets/images/blobz-library-and-digital-resource-management-sy.png"
+                            alt="User profile">
+                    </div>
+                    <div class="profile-menu" id="profile-menu" hidden>
+                        <p class="profile-label">Signed in as</p>
+                        <p class="profile-email" id="profile-email"></p>
+                        <p class="profile-role" id="profile-role"></p>
+                        <button id="logoutBtn">Log out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <h1 class="hero-title">Find Your Next Read</h1>
+        <p class="hero-subtitle">Browse the full catalogue, check what's available, and see what's currently issued.</p>
+    </section>
+    <section class="stats">
+        <div class="stat">
+            <p class="stat-number" id="total-count">0</p>
+            <p class="stat-label">Total books</p>
+        </div>
+        <div class="stat">
+            <p class="stat-number" id="available-count">0</p>
+            <p class="stat-label">Available</p>
+        </div>
+        <div class="stat">
+            <p class="stat-number" id="issued-count">0</p>
+            <p class="stat-label">Issued</p>
+        </div>
+    </section>
+    <main>
+        <div class="toolbar">
+            <input type="text" class="search-input" placeholder="Search by title or author…">
+            <select class="category-select">
+                <option value="all">All categories</option>
+                <option value="fiction">Fiction</option>
+                <option value="science">Science</option>
+                <option value="history">History</option>
+                <option value="non-fiction">Non-Fiction</option>
+            </select>
+        </div>
+        <div class="container">
+            <div class="card"
+                data-description="Letters exchanged over decades between two friends, tracing a hill town as it slowly changes.">
+                <span class="card-category">Fiction</span>
+                <h2 class="card-title">Letters from Kotagiri</h2>
+                <p class="card-author">by Meera Kapoor</p>
+                <span class="card-status status-issued">Issued</span>
+            </div>
+            <div class="card"
+                data-description="An easy guide to the science hiding in cooking, cleaning and the things around your home.">
+                <span class="card-category">Science</span>
+                <h2 class="card-title">The Chemistry of Everyday Things</h2>
+                <p class="card-author">by Priya Nair</p>
+                <span class="card-status status-available">Available</span>
+            </div>
+            <div class="card"
+                data-description="A quiet orchard, a family secret, and one summer that changes everything for a young girl.">
+                <span class="card-category">Fiction</span>
+                <h2 class="card-title">The Silent Orchard</h2>
+                <p class="card-author">by Meera Kapoor</p>
+                <span class="card-status status-available">Available</span>
+            </div>
+            <div class="card"
+                data-description="How ideas about gravity grew from falling apples to the shape of space and time.">
+                <span class="card-category">Science</span>
+                <h2 class="card-title">A Brief History of Gravity</h2>
+                <p class="card-author">by R. Chandrasekhar</p>
+                <span class="card-status status-issued">Issued</span>
+            </div>
+            <div class="card"
+                data-description="A history of the dynasties that ruled the Deccan plateau and the cities they built.">
+                <span class="card-category">History</span>
+                <h2 class="card-title">Empires of the Deccan</h2>
+                <p class="card-author">by Farhan Ali</p>
+                <span class="card-status status-unavailable">Unavailable</span>
+            </div>
+            <div class="card"
+                data-description="A practical look at how slowing down can help you decide better and worry less.">
+                <span class="card-category">Non-Fiction</span>
+                <h2 class="card-title">The Art of Slow Thinking</h2>
+                <p class="card-author">by Anya Desai</p>
+                <span class="card-status status-available">Available</span>
+            </div>
+            <div class="card"
+                data-description="The autobiography of A. P. J. Abdul Kalam, from his childhood in Rameswaram to India's space and missile programmes.">
+                <span class="card-category">Non-Fiction</span>
+                <h2 class="card-title">Wings of Fire</h2>
+                <p class="card-author">by A. P. J. Abdul Kalam</p>
+                <span class="card-status status-available">Available</span>
+            </div>
+            <div class="card"
+                data-description="Jawaharlal Nehru's account of India's history, culture and philosophy, written in 1944 while he was in prison.">
+                <span class="card-category">History</span>
+                <h2 class="card-title">The Discovery of India</h2>
+                <p class="card-author">by Jawaharlal Nehru</p>
+                <span class="card-status status-issued">Issued</span>
+            </div>
+        </div>
+        <p class="no-results" hidden>No books found. Try a different search or category.</p>
+    </main>
+    <footer class="site-footer">
+        <p>Shelf Life — a small library catalogue.</p>
+    </footer>
+    <div class="modal" id="book-modal" hidden>
+        <div class="modal-box">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-top">
+                <span class="modal-category" id="modal-category"></span>
+                <h2 id="modal-title"></h2>
+                <p id="modal-author"></p>
+                <p id="modal-status"></p>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description" id="modal-description"></p>
+            </div>
+        </div>
+    </div>
+    <script src="home_script.js"></script>
+    <script src="logout.js"></script>
+</body>
+
+</html>
